@@ -1,0 +1,6 @@
+{
+  "name": "Academica — Academic Portfolio Template",
+  "description": "A refined editorial academic portfolio template for professors, educators, department heads, principals, and academic leaders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
