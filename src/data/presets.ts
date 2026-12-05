@@ -116,8 +116,8 @@ export const ROLE_PRESETS: Record<AcademicRole, PortfolioData> = {
     shortIntro:
       'For nearly two decades, Dr. Eleanor Vance has bridged philological scholarship with computational textual analysis, mentoring doctoral scholars and directing cross-institutional archival research.',
     portraitUrl: '/src/assets/images/portrait_professor_female_1796464372993.jpg',
-    primaryColor: '#142B45',
-    accentColor: '#B69A65',
+    primaryColor: '#482735',
+    accentColor: '#C4A36A',
     keyMetrics: [
       { label: 'Academic Tenure', value: '18 Years', detail: 'University teaching & chair appointments' },
       { label: 'Peer-Reviewed Works', value: '64', detail: 'Monographs, journals & proceedings' },
@@ -527,8 +527,8 @@ export const ROLE_PRESETS: Record<AcademicRole, PortfolioData> = {
     shortIntro:
       'Dedicated classroom educator with 14 years of experience transforming abstract physical laws into hands-on laboratory discovery, Olympiad mentorship, and inclusive science instruction.',
     portraitUrl: '/src/assets/images/portrait_educator_male_1796464373933.jpg',
-    primaryColor: '#142B45',
-    accentColor: '#B69A65',
+    primaryColor: '#482735',
+    accentColor: '#C4A36A',
     keyMetrics: [
       { label: 'Teaching Experience', value: '14 Years', detail: 'Secondary & Honours Physics instruction' },
       { label: 'Students Mentored', value: '1,650+', detail: 'Across AP, IB & Honours cohorts' },
@@ -808,8 +808,8 @@ export const ROLE_PRESETS: Record<AcademicRole, PortfolioData> = {
     shortIntro:
       'Academic leader and bioprocess researcher directing a 28-faculty department, overseeing NBA/NAAC accreditation excellence, industry-funded laboratories, and 600+ undergraduate and doctoral scholars.',
     portraitUrl: '/src/assets/images/portrait_hod_scientist_1796464375503.jpg',
-    primaryColor: '#142B45',
-    accentColor: '#B69A65',
+    primaryColor: '#482735',
+    accentColor: '#C4A36A',
     keyMetrics: [
       { label: 'Faculty & Staff Led', value: '34', detail: 'Professors, postdocs & lab engineers' },
       { label: 'Accreditation Standing', value: 'NAAC A++', detail: '6-year NBA Tier-I program renewal' },
@@ -1154,8 +1154,8 @@ export const ROLE_PRESETS: Record<AcademicRole, PortfolioData> = {
     shortIntro:
       'Seasoned academic administrator and educational reformer with 24 years in higher and collegiate education—leading campus transformation, accreditation excellence, and student-centered institutional governance.',
     portraitUrl: '/src/assets/images/portrait_educator_male_1796464373933.jpg',
-    primaryColor: '#142B45',
-    accentColor: '#B69A65',
+    primaryColor: '#482735',
+    accentColor: '#C4A36A',
     keyMetrics: [
       { label: 'Institutional Service', value: '24 Years', detail: 'Principal, Vice Principal & Chair roles' },
       { label: 'Campus Enrollment', value: '2,800+', detail: 'Across 14 academic divisions' },
@@ -1436,8 +1436,8 @@ export const ROLE_PRESETS: Record<AcademicRole, PortfolioData> = {
     shortIntro:
       'Academic Director and Dean overseeing five research departments, 110 faculty, and international studio partnerships—advancing climate-resilient urbanism and cross-faculty research excellence.',
     portraitUrl: '/src/assets/images/portrait_hod_scientist_1796464375503.jpg',
-    primaryColor: '#142B45',
-    accentColor: '#B69A65',
+    primaryColor: '#482735',
+    accentColor: '#C4A36A',
     keyMetrics: [
       { label: 'Departments Directed', value: '5 Divisions', detail: '110 faculty & 1,900 students' },
       { label: 'Global Partnerships', value: '22 MoUs', detail: 'Joint studios across 4 continents' },

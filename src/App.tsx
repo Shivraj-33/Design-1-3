@@ -144,7 +144,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className="min-h-screen flex flex-col bg-[#F8F6F1] text-[#30343B]"
+        className="min-h-screen flex flex-col bg-[#F6F1E9] text-[#342C30]"
         style={
           {
             '--brand-primary': currentData.primaryColor,
@@ -156,7 +156,7 @@ export default function App() {
 
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#142B45] focus:text-[#F8F6F1] focus:text-xs"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#482735] focus:text-[#FFFCF7] focus:border focus:border-[#C4A36A] focus:text-xs"
         >
           Skip to main content
         </a>
@@ -206,7 +206,7 @@ export default function App() {
               transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               aria-label="Scroll back to top"
-              className="fixed bottom-5 right-5 z-30 w-10 h-10 flex items-center justify-center bg-[#142B45] text-[#F8F6F1] border border-[#B69A65]/40 shadow-sm hover:opacity-90 transition-opacity cursor-pointer no-print"
+              className="fixed bottom-5 right-5 z-30 w-10 h-10 flex items-center justify-center bg-[#482735] text-[#FFFCF7] border border-[#5A3243] shadow-lg hover:border-[#C4A36A] hover:text-[#C4A36A] transition-all cursor-pointer no-print"
             >
               <ArrowUp className="w-4 h-4" aria-hidden="true" />
             </motion.button>

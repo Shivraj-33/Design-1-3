@@ -1,27 +1,36 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-navy: #142B45;
-  --color-academic-blue: #244B70;
-  --color-ivory: #F8F6F1;
-  --color-soft-white: #FFFFFF;
-  --color-gold: #B69A65;
-  --color-charcoal: #30343B;
-  --color-light-grey: #E9E9E5;
+  --color-oxford-burgundy: #482735;
+  --color-black-cherry: #2D1924;
+  --color-warm-ivory: #F6F1E9;
+  --color-porcelain: #FFFCF7;
+  --color-champagne: #C4A36A;
+  --color-dusty-rose: #B88C96;
+  --color-ink-charcoal: #342C30;
+  --color-muted-mauve: #81747A;
+  --color-stone-border: #E3D9D0;
 }
 
 :root {
-  --brand-primary: #142B45;
-  --brand-secondary: #244B70;
-  --brand-accent: #B69A65;
-  --surface-canvas: #F8F6F1;
-  --surface-card: #FFFFFF;
-  --ink-primary: #30343B;
-  --border-hairline: #E9E9E5;
+  --color-primary: #482735;
+  --color-primary-dark: #2D1924;
+
+  --color-background: #F6F1E9;
+  --color-surface: #FFFCF7;
+
+  --color-accent: #C4A36A;
+  --color-accent-secondary: #B88C96;
+
+  --color-text-primary: #342C30;
+  --color-text-secondary: #81747A;
+
+  --color-border: #E3D9D0;
+  --color-dark-text: #FFFCF7;
 }
 
 @layer base {
@@ -29,6 +38,13 @@
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    background-color: #F6F1E9;
+    color: #342C30;
+  }
+
+  body {
+    background-color: #F6F1E9;
+    color: #342C30;
   }
 
   h1, h2, h3, .font-editorial {
@@ -41,7 +57,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--brand-secondary);
+    outline: 2px solid #C4A36A;
     outline-offset: 2px;
   }
 }
@@ -60,7 +76,7 @@
 @media print {
   body {
     background: #FFFFFF !important;
-    color: #142B45 !important;
+    color: #482735 !important;
   }
   .no-print {
     display: none !important;

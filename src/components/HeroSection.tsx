@@ -3,6 +3,8 @@ import { motion } from 'motion/react';
 import { ArrowDownRight, ExternalLink, FileText, User } from 'lucide-react';
 import type { PortfolioData } from '../types/portfolio';
 import { EDITORIAL_EASE } from './EditorialMotion';
+import { TiltCard3D } from './TiltCard3D';
+import { CountUpNumber } from './CountUpNumber';
 
 interface HeroSectionProps {
   data: PortfolioData;
@@ -27,167 +29,181 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   ].filter(Boolean) as { label: string; href: string }[];
 
   return (
-    <section id="top" className="bg-[#F8F6F1] border-b border-[#E9E9E5]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 lg:pt-12 lg:pb-12">
-        {/* Two-column editorial split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Typographic Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-            className="lg:col-span-7 flex flex-col justify-center space-y-6"
-          >
-            <div>
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium tracking-[0.12em] uppercase text-[#244B70]">
-                <span>{data.institution}</span>
-                <span aria-hidden="true" className="text-[#B69A65]">·</span>
-                <span>{data.department}</span>
-              </div>
+    <div id="top">
+      {/* Hero Section: Warm Ivory Editorial Canvas */}
+      <section className="bg-[#F6F1E9] text-[#342C30] border-b border-[#E3D9D0] relative overflow-hidden">
+        {/* Subtle decorative champagne ambient gradient */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[380px] bg-[#C4A36A]/5 rounded-full blur-3xl pointer-events-none" />
 
-              <h1
-                className="mt-3 font-serif font-semibold text-[#142B45] tracking-tight leading-[1.08]"
-                style={{ fontSize: 'clamp(2.25rem, 4vw, 3.5rem)' }}
-              >
-                {data.fullName}
-              </h1>
-
-              <p className="mt-2.5 font-serif italic text-xl sm:text-2xl text-[#244B70]">
-                {data.designation}
-              </p>
-
-              <p className="mt-1.5 text-xs sm:text-sm text-[#30343B]/75">
-                {data.institutionalSubtext}
-              </p>
-
-              <motion.div
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.5, delay: 0.12, ease: EDITORIAL_EASE }}
-                className="mt-5 h-px w-20 bg-[#B69A65] origin-left"
-                aria-hidden="true"
-              />
-
-              <p className="mt-5 text-base sm:text-[17px] text-[#30343B] leading-relaxed max-w-2xl">
-                {data.shortIntro}
-              </p>
-
-              <div className="mt-4 text-sm text-[#30343B]/90">
-                <span className="font-semibold text-[#142B45]">Academic Specialization: </span>
-                <span>{data.specialization}</span>
-              </div>
-            </div>
-
-            <div className="pt-5 border-t border-[#E9E9E5] space-y-4">
-              {/* Primary & Secondary Actions */}
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href="#about"
-                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-[#F8F6F1] transition-all duration-200 whitespace-nowrap shrink-0 hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0"
-                  style={{ backgroundColor: data.primaryColor }}
-                >
-                  <span>Explore Profile</span>
-                  <ArrowDownRight className="w-4 h-4" aria-hidden="true" />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={onDownloadCv}
-                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#142B45] bg-white border border-[#142B45]/25 hover:border-[#142B45] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer hover:-translate-y-0.5 active:translate-y-0"
-                >
-                  <FileText className="w-4 h-4" aria-hidden="true" />
-                  <span>View CV</span>
-                </button>
-              </div>
-
-              {/* Scholarly Profile Links (unboxed clean text with separators) */}
-              {profileLinks.length > 0 && (
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-medium text-[#244B70]">
-                  <span className="text-[#30343B]/65">Academic Profiles:</span>
-                  {profileLinks.map((link, idx) => (
-                    <React.Fragment key={link.label}>
-                      {idx > 0 && (
-                        <span aria-hidden="true" className="text-[#E9E9E5]">·</span>
-                      )}
-                      <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 hover:text-[#142B45] hover:underline underline-offset-4 transition-colors"
-                      >
-                        <span>{link.label}</span>
-                        <ExternalLink className="w-3 h-3 opacity-70" aria-hidden="true" />
-                      </a>
-                    </React.Fragment>
-                  ))}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-16 lg:pb-16 relative z-10">
+          {/* Two-column editorial split */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Typographic Column */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
+              className="lg:col-span-7 flex flex-col justify-center space-y-6"
+            >
+              <div>
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold tracking-[0.14em] uppercase text-[#C4A36A]">
+                  <span>{data.institution}</span>
+                  <span aria-hidden="true" className="text-[#81747A]/40">·</span>
+                  <span className="text-[#81747A]">{data.department}</span>
                 </div>
-              )}
-            </div>
-          </motion.div>
 
-          {/* Right Editorial Portrait Container */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: EDITORIAL_EASE }}
-            className="lg:col-span-5 flex flex-col"
-          >
-            <div className="group relative w-full max-w-[420px] mx-auto lg:ml-auto bg-white border border-[#E9E9E5] p-3 flex flex-col transition-shadow duration-300 hover:shadow-md">
-              <div className="relative w-full aspect-[4/5] max-h-[460px] overflow-hidden bg-[#E9E9E5]">
-                {!imgError && data.portraitUrl ? (
-                  <img
-                    src={data.portraitUrl}
-                    alt={`${data.fullName}, ${data.designation}`}
-                    referrerPolicy="no-referrer"
-                    onError={() => setImgError(true)}
-                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-                  />
-                ) : (
-                  <div
-                    className="w-full h-full min-h-[340px] flex flex-col items-center justify-center p-8 text-center text-[#F8F6F1]"
-                    style={{ backgroundColor: data.primaryColor }}
+                <h1
+                  className="mt-3 font-serif font-bold text-[#482735] tracking-tight leading-[1.08]"
+                  style={{ fontSize: 'clamp(2.25rem, 4vw, 3.5rem)' }}
+                >
+                  {data.fullName}
+                </h1>
+
+                <p className="mt-2.5 font-serif italic text-xl sm:text-2xl text-[#482735]/90">
+                  {data.designation}
+                </p>
+
+                <p className="mt-1.5 text-xs sm:text-sm text-[#81747A]">
+                  {data.institutionalSubtext}
+                </p>
+
+                <motion.div
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.5, delay: 0.12, ease: EDITORIAL_EASE }}
+                  className="mt-5 h-px w-24 bg-[#C4A36A] origin-left"
+                  aria-hidden="true"
+                />
+
+                <p className="mt-5 text-base sm:text-[17px] text-[#342C30] leading-relaxed max-w-2xl">
+                  {data.shortIntro}
+                </p>
+
+                <div className="mt-4 text-sm text-[#342C30]">
+                  <span className="font-semibold text-[#482735]">Academic Specialization: </span>
+                  <span className="text-[#81747A] font-medium">{data.specialization}</span>
+                </div>
+              </div>
+
+              <div className="pt-6 border-t border-[#E3D9D0] space-y-4">
+                {/* Primary & Secondary Actions */}
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href="#about"
+                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-[#FFFCF7] bg-[#482735] hover:bg-[#2D1924] transition-all duration-200 whitespace-nowrap shrink-0 hover:-translate-y-0.5 active:translate-y-0 shadow-lg shadow-[#482735]/15"
                   >
-                    <User className="w-12 h-12 mb-3 text-[#B69A65]" aria-hidden="true" />
-                    <p className="font-serif text-2xl font-semibold">{data.fullName}</p>
-                    <p className="mt-1 text-xs uppercase tracking-widest opacity-80">
-                      {data.institution}
-                    </p>
+                    <span>Explore Profile</span>
+                    <ArrowDownRight className="w-4 h-4 text-[#C4A36A]" aria-hidden="true" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={onDownloadCv}
+                    className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-[#482735] bg-[#FFFCF7] border border-[#482735] hover:bg-[#F6F1E9] hover:border-[#2D1924] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer hover:-translate-y-0.5 active:translate-y-0 shadow-sm"
+                  >
+                    <FileText className="w-4 h-4 text-[#C4A36A]" aria-hidden="true" />
+                    <span>View CV</span>
+                  </button>
+                </div>
+
+                {/* Scholarly Profile Links */}
+                {profileLinks.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-medium text-[#81747A]">
+                    <span className="text-[#81747A]/75">Academic Profiles:</span>
+                    {profileLinks.map((link, idx) => (
+                      <React.Fragment key={link.label}>
+                        {idx > 0 && (
+                          <span aria-hidden="true" className="text-[#E3D9D0]">·</span>
+                        )}
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 hover:text-[#482735] hover:underline underline-offset-4 transition-colors"
+                        >
+                          <span>{link.label}</span>
+                          <ExternalLink className="w-3 h-3 opacity-60" aria-hidden="true" />
+                        </a>
+                      </React.Fragment>
+                    ))}
                   </div>
                 )}
               </div>
-              <div className="pt-3 pb-1 px-1 flex items-center justify-between gap-4 text-xs text-[#30343B]/75">
-                <span className="font-serif italic truncate">
-                  {data.fullName} — {data.roleTitle}
-                </span>
-                <span className="font-mono text-[11px] text-[#B69A65] shrink-0">
-                  {data.monogram}
-                </span>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Full-Width 4-Column Academic Credentials & Metrics Strip */}
-        <div className="mt-8 grid grid-cols-2 lg:grid-cols-4 bg-white border border-[#E9E9E5] divide-y sm:divide-y-0 sm:divide-x divide-[#E9E9E5]">
-          {data.keyMetrics.map((metric, idx) => (
-            <motion.div
-              key={metric.label}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: 0.1 + idx * 0.05, ease: EDITORIAL_EASE }}
-              className="p-4 sm:p-5 hover:bg-[#F8F6F1]/50 transition-colors"
-            >
-              <p className="text-xs font-medium uppercase tracking-[0.1em] text-[#244B70]">
-                {metric.label}
-              </p>
-              <p className="mt-1.5 font-serif text-2xl sm:text-3xl font-semibold text-[#142B45] tabular-nums">
-                {metric.value}
-              </p>
-              <p className="mt-1 text-xs text-[#30343B]/75">{metric.detail}</p>
             </motion.div>
-          ))}
+
+            {/* Right Editorial Portrait Container with Ivory Frame */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.08, ease: EDITORIAL_EASE }}
+              className="lg:col-span-5 flex flex-col"
+            >
+              <TiltCard3D intensity={5} className="w-full max-w-[420px] mx-auto lg:ml-auto">
+                <div className="group relative w-full bg-[#FFFCF7] border border-[#E3D9D0] p-3 flex flex-col shadow-xl">
+                  <div className="relative w-full aspect-[4/5] max-h-[460px] overflow-hidden bg-[#F6F1E9] border border-[#E3D9D0]/50">
+                    {!imgError && data.portraitUrl ? (
+                      <img
+                        src={data.portraitUrl}
+                        alt={`${data.fullName}, ${data.designation}`}
+                        referrerPolicy="no-referrer"
+                        onError={() => setImgError(true)}
+                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div
+                        className="w-full h-full min-h-[340px] flex flex-col items-center justify-center p-8 text-center text-[#482735]"
+                        style={{ backgroundColor: '#F6F1E9' }}
+                      >
+                        <User className="w-12 h-12 mb-3 text-[#C4A36A]" aria-hidden="true" />
+                        <p className="font-serif text-2xl font-bold">{data.fullName}</p>
+                        <p className="mt-1 text-xs uppercase tracking-widest text-[#81747A]">
+                          {data.institution}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                  <div className="pt-3 pb-1 px-1 flex items-center justify-between gap-4 text-xs text-[#81747A]">
+                    <span className="font-serif italic truncate text-[#482735] font-medium">
+                      {data.fullName} — {data.roleTitle}
+                    </span>
+                    <span className="font-mono text-[11px] text-[#C4A36A] shrink-0 font-bold">
+                      {data.monogram}
+                    </span>
+                  </div>
+                </div>
+              </TiltCard3D>
+            </motion.div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* Feature Section: Academic Metrics Strip on Black Cherry */}
+      <section className="bg-[#2D1924] text-[#FFFCF7] border-b border-[#482735] py-10 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {data.keyMetrics.map((metric, idx) => (
+              <TiltCard3D key={metric.label} intensity={4}>
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.35, delay: 0.08 + idx * 0.05, ease: EDITORIAL_EASE }}
+                  className="h-full p-5 sm:p-6 bg-[#3B202C]/70 border border-[#482735] hover:border-[#C4A36A]/60 transition-all duration-300 shadow-lg group"
+                >
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#C4A36A]">
+                    {metric.label}
+                  </p>
+                  <p className="mt-2 font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-[#FFFCF7] tracking-tight">
+                    <CountUpNumber value={metric.value} delay={0.12 + idx * 0.1} />
+                  </p>
+                  <p className="mt-1.5 text-xs text-[#B88C96] leading-relaxed">{metric.detail}</p>
+                </motion.div>
+              </TiltCard3D>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
   );
 };
+

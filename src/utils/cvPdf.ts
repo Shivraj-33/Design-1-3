@@ -35,10 +35,10 @@ export function buildCvPdf(data: PortfolioData): jsPDF {
     y += 10;
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9.5);
-    doc.setTextColor(36, 75, 112); // #244B70
+    doc.setTextColor(72, 39, 53); // #482735 Oxford Burgundy
     doc.text(title.toUpperCase(), marginX, y);
     y += 5;
-    doc.setDrawColor(182, 154, 101); // #B69A65
+    doc.setDrawColor(196, 163, 106); // #C4A36A Champagne Gold
     doc.setLineWidth(0.8);
     doc.line(marginX, y, pageWidth - marginX, y);
     y += 14;
@@ -51,7 +51,7 @@ export function buildCvPdf(data: PortfolioData): jsPDF {
     const font = opts?.font ?? 'helvetica';
     const style = opts?.style ?? 'normal';
     const size = opts?.size ?? 10;
-    const color = opts?.color ?? [48, 52, 59];
+    const color = opts?.color ?? [52, 44, 48]; // #342C30 Ink Charcoal
     const indent = opts?.indent ?? 0;
     const lineHeight = opts?.lineHeight ?? size * 1.42;
 
@@ -70,13 +70,13 @@ export function buildCvPdf(data: PortfolioData): jsPDF {
   // Document Header
   doc.setFont('times', 'bold');
   doc.setFontSize(22);
-  doc.setTextColor(20, 43, 69); // #142B45
+  doc.setTextColor(72, 39, 53); // #482735 Oxford Burgundy
   doc.text(data.fullName, marginX, y);
   y += 20;
 
   doc.setFont('times', 'italic');
   doc.setFontSize(12);
-  doc.setTextColor(36, 75, 112);
+  doc.setTextColor(196, 163, 106); // #C4A36A Champagne Gold
   const designationLines = doc.splitTextToSize(data.designation, contentWidth) as string[];
   for (const line of designationLines) {
     doc.text(line, marginX, y);
@@ -85,7 +85,7 @@ export function buildCvPdf(data: PortfolioData): jsPDF {
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.5);
-  doc.setTextColor(48, 52, 59);
+  doc.setTextColor(52, 44, 48); // #342C30 Ink Charcoal
   doc.text(`${data.department} · ${data.institution}`, marginX, y);
   y += 13;
 
@@ -96,10 +96,10 @@ export function buildCvPdf(data: PortfolioData): jsPDF {
   ]
     .filter(Boolean)
     .join(' · ');
-  addWrappedParagraph(contactMeta, { size: 8.5, color: [85, 92, 102], lineHeight: 12 });
+  addWrappedParagraph(contactMeta, { size: 8.5, color: [129, 116, 122], lineHeight: 12 });
 
   y += 4;
-  doc.setDrawColor(20, 43, 69);
+  doc.setDrawColor(72, 39, 53);
   doc.setLineWidth(1.4);
   doc.line(marginX, y, pageWidth - marginX, y);
   y += 14;
@@ -119,17 +119,17 @@ export function buildCvPdf(data: PortfolioData): jsPDF {
       ensureSpace(36);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10);
-      doc.setTextColor(20, 43, 69);
+      doc.setTextColor(72, 39, 53);
       doc.text(`${edu.degree} — ${edu.institution}`, marginX, y);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
-      doc.setTextColor(36, 75, 112);
+      doc.setTextColor(196, 163, 106);
       doc.text(edu.year, pageWidth - marginX, y, { align: 'right' });
       y += 13;
 
       addWrappedParagraph(
         `Specialization: ${edu.specialization}${edu.achievements ? ` · ${edu.achievements}` : ''}`,
-        { size: 9, color: [75, 82, 92], indent: 8, lineHeight: 12.5 }
+        { size: 9, color: [129, 116, 122], indent: 8, lineHeight: 12.5 }
       );
       y += 4;
     }
@@ -142,18 +142,18 @@ export function buildCvPdf(data: PortfolioData): jsPDF {
       ensureSpace(40);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(10);
-      doc.setTextColor(20, 43, 69);
+      doc.setTextColor(72, 39, 53);
       doc.text(`${exp.designation}`, marginX, y);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
-      doc.setTextColor(36, 75, 112);
+      doc.setTextColor(196, 163, 106);
       doc.text(exp.duration, pageWidth - marginX, y, { align: 'right' });
       y += 13;
 
       addWrappedParagraph(`${exp.department}, ${exp.institution}`, {
         style: 'italic',
         size: 9,
-        color: [36, 75, 112],
+        color: [129, 116, 122],
         lineHeight: 12.5,
       });
 
@@ -171,18 +171,18 @@ export function buildCvPdf(data: PortfolioData): jsPDF {
       ensureSpace(34);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9.5);
-      doc.setTextColor(20, 43, 69);
+      doc.setTextColor(72, 39, 53);
       const titleLines = doc.splitTextToSize(proj.title, contentWidth - 85) as string[];
       doc.text(titleLines[0], marginX, y);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(8.5);
-      doc.setTextColor(36, 75, 112);
+      doc.setTextColor(196, 163, 106);
       doc.text(proj.period, pageWidth - marginX, y, { align: 'right' });
       y += 12.5;
       for (let i = 1; i < titleLines.length; i++) {
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(9.5);
-        doc.setTextColor(20, 43, 69);
+        doc.setTextColor(72, 39, 53);
         doc.text(titleLines[i], marginX, y);
         y += 12.5;
       }
@@ -212,14 +212,14 @@ export function buildCvPdf(data: PortfolioData): jsPDF {
       ensureSpace(26);
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(9.5);
-      doc.setTextColor(20, 43, 69);
+      doc.setTextColor(72, 39, 53);
       doc.text(`${ach.title} — ${ach.issuer}`, marginX, y);
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
-      doc.setTextColor(36, 75, 112);
+      doc.setTextColor(196, 163, 106);
       doc.text(ach.year, pageWidth - marginX, y, { align: 'right' });
       y += 12.5;
-      addWrappedParagraph(ach.description, { size: 8.8, indent: 8, color: [75, 82, 92], lineHeight: 12 });
+      addWrappedParagraph(ach.description, { size: 8.8, indent: 8, color: [129, 116, 122], lineHeight: 12 });
       y += 3;
     }
   }
