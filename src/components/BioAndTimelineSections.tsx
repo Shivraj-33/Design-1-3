@@ -4,6 +4,7 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 import type { PortfolioData } from '../types/portfolio';
 import { EDITORIAL_EASE, EditorialReveal } from './EditorialMotion';
 import { SectionHeader } from './SectionHeader';
+import { TiltCard3D } from './TiltCard3D';
 
 interface SectionProps {
   data: PortfolioData;
@@ -136,50 +137,52 @@ export const EducationSection: React.FC<SectionProps> = ({ data, indexNumber, he
 
           {data.education.map((edu, idx) => (
             <EditorialReveal key={edu.id} delay={idx * 0.06}>
-              <article className="relative bg-[#FFFCF7] border border-[#E3D9D0] p-6 sm:p-8 transition-all duration-300 hover:border-[#C4A36A]/70 hover:-translate-y-0.5 shadow-sm">
-                {/* Timeline architectural node bullet */}
-                <span
-                  aria-hidden="true"
-                  className="absolute -left-[22px] sm:-left-[34px] top-8 w-3.5 h-3.5 bg-[#FFFCF7] border-2 border-[#C4A36A]"
-                />
+              <TiltCard3D intensity={4}>
+                <article className="relative bg-[#FFFCF7] border border-[#E3D9D0] p-6 sm:p-8 transition-all duration-300 hover:border-[#C4A36A]/85 shadow-sm">
+                  {/* Timeline architectural node bullet */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[28px] sm:-left-[42px] top-8 w-3.5 h-3.5 bg-[#FFFCF7] border-2 border-[#C4A36A]"
+                  />
 
-                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#482735]">
-                    {edu.degree}
-                  </h3>
-                  <span className="font-mono text-sm font-bold text-[#C4A36A] tabular-nums shrink-0">
-                    {edu.year}
-                  </span>
-                </div>
-
-                <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-medium">
-                  <span className="text-[#482735]">{edu.institution}</span>
-                  <span aria-hidden="true" className="text-[#E3D9D0]">·</span>
-                  <span className="text-[#81747A]">
-                    Specialization: {edu.specialization}
-                  </span>
-                </div>
-
-                {edu.achievements && (
-                  <p className="mt-4 text-sm text-[#342C30] leading-relaxed">
-                    {edu.achievements}
-                  </p>
-                )}
-
-                {edu.certifications && edu.certifications.length > 0 && (
-                  <div className="mt-4 pt-4 border-t border-[#E3D9D0] text-xs text-[#81747A]">
-                    <span className="font-semibold text-[#482735] uppercase tracking-wider mr-2">
-                      Certifications:
+                  <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#482735]">
+                      {edu.degree}
+                    </h3>
+                    <span className="font-mono text-sm font-bold text-[#C4A36A] tabular-nums shrink-0">
+                      {edu.year}
                     </span>
-                    {edu.certifications.map((cert, cIdx) => (
-                      <React.Fragment key={cert}>
-                        {cIdx > 0 && <span className="mx-2 text-[#E3D9D0]" aria-hidden="true">·</span>}
-                        <span className="text-[#342C30]">{cert}</span>
-                      </React.Fragment>
-                    ))}
                   </div>
-                )}
-              </article>
+
+                  <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-medium">
+                    <span className="text-[#482735]">{edu.institution}</span>
+                    <span aria-hidden="true" className="text-[#E3D9D0]">·</span>
+                    <span className="text-[#81747A]">
+                      Specialization: {edu.specialization}
+                    </span>
+                  </div>
+
+                  {edu.achievements && (
+                    <p className="mt-4 text-sm text-[#342C30] leading-relaxed">
+                      {edu.achievements}
+                    </p>
+                  )}
+
+                  {edu.certifications && edu.certifications.length > 0 && (
+                    <div className="mt-4 pt-4 border-t border-[#E3D9D0] text-xs text-[#81747A]">
+                      <span className="font-semibold text-[#482735] uppercase tracking-wider mr-2">
+                        Certifications:
+                      </span>
+                      {edu.certifications.map((cert, cIdx) => (
+                        <React.Fragment key={cert}>
+                          {cIdx > 0 && <span className="mx-2 text-[#E3D9D0]" aria-hidden="true">·</span>}
+                          <span className="text-[#342C30]">{cert}</span>
+                        </React.Fragment>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              </TiltCard3D>
             </EditorialReveal>
           ))}
         </div>
@@ -217,99 +220,99 @@ export const ExperienceSection: React.FC<SectionProps> = ({ data, indexNumber, h
             const isExpanded = Boolean(expandedIds[exp.id]);
             return (
               <EditorialReveal key={exp.id} delay={idx * 0.05}>
-                <motion.article
-                  whileHover={{ y: -2 }}
-                  transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
-                  className="border border-[#E3D9D0] bg-[#F6F1E9] hover:border-[#C4A36A]/70 transition-all duration-300 shadow-sm"
-                >
-                  <div className="p-6 sm:p-8">
-                    <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs uppercase tracking-[0.12em] font-semibold">
-                          <span className="text-[#482735]">{exp.institution}</span>
-                          <span aria-hidden="true" className="text-[#E3D9D0]">·</span>
-                          <span className="text-[#81747A]">{exp.department}</span>
-                          {exp.current && (
-                            <>
-                              <span aria-hidden="true" className="text-[#E3D9D0]">·</span>
-                              <span className="text-[#C4A36A] font-bold">Current Appointment</span>
-                            </>
-                          )}
-                        </div>
-
-                        <h3 className="mt-2 font-serif text-xl sm:text-2xl font-bold text-[#482735]">
-                          {exp.designation}
-                        </h3>
-                      </div>
-
-                      <div className="flex items-center gap-4 shrink-0">
-                        <span className="font-mono text-sm text-[#C4A36A] tabular-nums font-bold">
-                          {exp.duration}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => toggleExpand(exp.id)}
-                          aria-expanded={isExpanded}
-                          aria-label={`${isExpanded ? 'Collapse' : 'Expand'} details for ${exp.designation}`}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#482735] bg-[#FFFCF7] border border-[#482735]/40 hover:bg-[#F6F1E9] hover:border-[#482735] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
-                        >
-                          <span>{isExpanded ? 'Hide Details' : 'View Responsibilities'}</span>
-                          {isExpanded ? (
-                            <ChevronUp className="w-3.5 h-3.5 text-[#C4A36A]" aria-hidden="true" />
-                          ) : (
-                            <ChevronDown className="w-3.5 h-3.5 text-[#C4A36A]" aria-hidden="true" />
-                          )}
-                        </button>
-                      </div>
-                    </div>
-
-                    <AnimatePresence initial={false}>
-                      {isExpanded && (
-                        <motion.div
-                          initial={{ opacity: 0, y: -6 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -6 }}
-                          transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
-                          className="mt-6 pt-6 border-t border-[#E3D9D0] bg-[#FFFCF7] p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-8"
-                        >
-                          <div>
-                            <h4 className="text-xs uppercase tracking-[0.12em] font-bold text-[#482735] mb-3">
-                              Academic & Operational Responsibilities
-                            </h4>
-                            <ul className="space-y-2.5">
-                              {exp.responsibilities.map((item, rIdx) => (
-                                <li key={rIdx} className="text-sm text-[#342C30] leading-relaxed flex items-start gap-2.5">
-                                  <span className="text-[#C4A36A] font-mono text-xs pt-0.5 font-bold" aria-hidden="true">
-                                    —
-                                  </span>
-                                  <span>{item}</span>
-                                </li>
-                              ))}
-                            </ul>
+                <TiltCard3D intensity={4}>
+                  <motion.article
+                    className="border border-[#E3D9D0] bg-[#F6F1E9] hover:border-[#C4A36A]/85 transition-all duration-300 shadow-sm"
+                  >
+                    <div className="p-6 sm:p-8">
+                      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                        <div>
+                          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs uppercase tracking-[0.12em] font-semibold">
+                            <span className="text-[#482735]">{exp.institution}</span>
+                            <span aria-hidden="true" className="text-[#E3D9D0]">·</span>
+                            <span className="text-[#81747A]">{exp.department}</span>
+                            {exp.current && (
+                              <>
+                                <span aria-hidden="true" className="text-[#E3D9D0]">·</span>
+                                <span className="text-[#C4A36A] font-bold">Current Appointment</span>
+                              </>
+                            )}
                           </div>
 
-                          {exp.leadershipContributions.length > 0 && (
+                          <h3 className="mt-2 font-serif text-xl sm:text-2xl font-bold text-[#482735]">
+                            {exp.designation}
+                          </h3>
+                        </div>
+
+                        <div className="flex items-center gap-4 shrink-0">
+                          <span className="font-mono text-sm text-[#C4A36A] tabular-nums font-bold">
+                            {exp.duration}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => toggleExpand(exp.id)}
+                            aria-expanded={isExpanded}
+                            aria-label={`${isExpanded ? 'Collapse' : 'Expand'} details for ${exp.designation}`}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#482735] bg-[#FFFCF7] border border-[#482735]/40 hover:bg-[#F6F1E9] hover:border-[#482735] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+                          >
+                            <span>{isExpanded ? 'Hide Details' : 'View Responsibilities'}</span>
+                            {isExpanded ? (
+                              <ChevronUp className="w-3.5 h-3.5 text-[#C4A36A]" aria-hidden="true" />
+                            ) : (
+                              <ChevronDown className="w-3.5 h-3.5 text-[#C4A36A]" aria-hidden="true" />
+                            )}
+                          </button>
+                        </div>
+                      </div>
+
+                      <AnimatePresence initial={false}>
+                        {isExpanded && (
+                          <motion.div
+                            initial={{ opacity: 0, y: -6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -6 }}
+                            transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
+                            className="mt-6 pt-6 border-t border-[#E3D9D0] bg-[#FFFCF7] p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-8"
+                          >
                             <div>
                               <h4 className="text-xs uppercase tracking-[0.12em] font-bold text-[#482735] mb-3">
-                                Leadership Contributions
+                                Academic & Operational Responsibilities
                               </h4>
                               <ul className="space-y-2.5">
-                                {exp.leadershipContributions.map((item, lIdx) => (
-                                  <li key={lIdx} className="text-sm text-[#342C30] leading-relaxed flex items-start gap-2.5">
+                                {exp.responsibilities.map((item, rIdx) => (
+                                  <li key={rIdx} className="text-sm text-[#342C30] leading-relaxed flex items-start gap-2.5">
                                     <span className="text-[#C4A36A] font-mono text-xs pt-0.5 font-bold" aria-hidden="true">
-                                      +
+                                      —
                                     </span>
                                     <span>{item}</span>
                                   </li>
                                 ))}
                               </ul>
                             </div>
-                          )}
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                </motion.article>
+
+                            {exp.leadershipContributions.length > 0 && (
+                              <div>
+                                <h4 className="text-xs uppercase tracking-[0.12em] font-bold text-[#482735] mb-3">
+                                  Leadership Contributions
+                                </h4>
+                                <ul className="space-y-2.5">
+                                  {exp.leadershipContributions.map((item, lIdx) => (
+                                    <li key={lIdx} className="text-sm text-[#342C30] leading-relaxed flex items-start gap-2.5">
+                                      <span className="text-[#C4A36A] font-mono text-xs pt-0.5 font-bold" aria-hidden="true">
+                                        +
+                                      </span>
+                                      <span>{item}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  </motion.article>
+                </TiltCard3D>
               </EditorialReveal>
             );
           })}
@@ -318,3 +321,4 @@ export const ExperienceSection: React.FC<SectionProps> = ({ data, indexNumber, h
     </section>
   );
 };
+

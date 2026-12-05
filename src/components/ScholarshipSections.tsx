@@ -6,6 +6,7 @@ import { filterPublications, getPublicationCounts } from '../utils/portfolioLogi
 import { EDITORIAL_EASE, EditorialReveal } from './EditorialMotion';
 import { SectionHeader } from './SectionHeader';
 import { CountUpNumber } from './CountUpNumber';
+import { TiltCard3D } from './TiltCard3D';
 
 interface SectionProps {
   data: PortfolioData;
@@ -87,24 +88,26 @@ export const ResearchSection: React.FC<SectionProps> = ({ data, indexNumber, hea
             {data.research.projects.length > 0 ? (
               data.research.projects.map((project, idx) => (
                 <EditorialReveal key={project.id} delay={idx * 0.06}>
-                  <article className="bg-[#2D1924] border border-[#5A3243] p-6 sm:p-8 transition-all duration-300 hover:border-[#C4A36A]/70 hover:-translate-y-0.5 shadow-sm">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#E3D9D0] font-medium">
-                      <span className="text-[#C4A36A]">
-                        {project.role} · {project.fundingOrBody}
-                      </span>
-                      <span className="font-mono text-[#E3D9D0] tabular-nums">
-                        {project.period}
-                      </span>
-                    </div>
+                  <TiltCard3D intensity={4}>
+                    <article className="bg-[#2D1924] border border-[#5A3243] p-6 sm:p-8 transition-all duration-300 hover:border-[#C4A36A] shadow-sm">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#E3D9D0] font-medium">
+                        <span className="text-[#C4A36A]">
+                          {project.role} · {project.fundingOrBody}
+                        </span>
+                        <span className="font-mono text-[#E3D9D0] tabular-nums">
+                          {project.period}
+                        </span>
+                      </div>
 
-                    <h4 className="mt-2 font-serif text-xl font-semibold text-[#FFFCF7]">
-                      {project.title}
-                    </h4>
+                      <h4 className="mt-2 font-serif text-xl font-semibold text-[#FFFCF7]">
+                        {project.title}
+                      </h4>
 
-                    <p className="mt-3 text-sm text-[#F6F1E9]/90 leading-relaxed">
-                      {project.summary}
-                    </p>
-                  </article>
+                      <p className="mt-3 text-sm text-[#F6F1E9]/90 leading-relaxed">
+                        {project.summary}
+                      </p>
+                    </article>
+                  </TiltCard3D>
                 </EditorialReveal>
               ))
             ) : (
@@ -217,99 +220,98 @@ export const PublicationsSection: React.FC<SectionProps> = ({ data, indexNumber,
             {filtered.map((pub, idx) => {
               const isExpanded = Boolean(expandedPubs[pub.id]);
               return (
-                <motion.article
-                  key={pub.id}
-                  layout="position"
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.1 }}
-                  whileHover={{ y: -2 }}
-                  transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
-                  className="py-6 sm:py-7 px-5 sm:px-6 bg-[#FFFCF7] border border-[#E3D9D0] hover:border-[#C4A36A] transition-all duration-300 shadow-sm"
-                >
-                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-                    <div className="space-y-2 max-w-4xl">
-                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#81747A] font-medium">
-                        <span className="font-mono tabular-nums text-[#C4A36A] font-semibold">
-                          {pub.year}
-                        </span>
-                        <span aria-hidden="true" className="text-[#E3D9D0]">·</span>
-                        <span className="uppercase tracking-wider text-[#482735] font-semibold">{pub.type}</span>
-                        <span aria-hidden="true" className="text-[#E3D9D0]">·</span>
-                        <span className="text-[#81747A]">{pub.venue}</span>
-                        {pub.volumeIssue && (
-                          <>
+                <EditorialReveal key={pub.id} delay={idx * 0.04}>
+                  <TiltCard3D intensity={3}>
+                    <motion.article
+                      layout="position"
+                      transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+                      className="py-6 sm:py-7 px-5 sm:px-6 bg-[#FFFCF7] border border-[#E3D9D0] hover:border-[#C4A36A] transition-all duration-300 shadow-sm"
+                    >
+                      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                        <div className="space-y-2 max-w-4xl">
+                          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#81747A] font-medium">
+                            <span className="font-mono tabular-nums text-[#C4A36A] font-semibold">
+                              {pub.year}
+                            </span>
                             <span aria-hidden="true" className="text-[#E3D9D0]">·</span>
-                            <span className="text-[#81747A]/80">{pub.volumeIssue}</span>
-                          </>
-                        )}
+                            <span className="uppercase tracking-wider text-[#482735] font-semibold">{pub.type}</span>
+                            <span aria-hidden="true" className="text-[#E3D9D0]">·</span>
+                            <span className="text-[#81747A]">{pub.venue}</span>
+                            {pub.volumeIssue && (
+                              <>
+                                <span aria-hidden="true" className="text-[#E3D9D0]">·</span>
+                                <span className="text-[#81747A]/80">{pub.volumeIssue}</span>
+                              </>
+                            )}
+                          </div>
+
+                          <h3 className="font-serif text-xl font-semibold text-[#482735] leading-snug">
+                            {pub.title}
+                          </h3>
+
+                          <p className="text-sm text-[#342C30]">{pub.authors}</p>
+                        </div>
+
+                        <div className="flex items-center gap-3 shrink-0">
+                          {typeof pub.citations === 'number' && (
+                            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono font-medium text-[#482735] bg-[#C4A36A]/15 border border-[#C4A36A]/35">
+                              <CountUpNumber value={pub.citations} duration={1.2} delay={0.05 * idx} />
+                              <span>citations</span>
+                            </div>
+                          )}
+
+                          <button
+                            type="button"
+                            onClick={() => toggleAbstract(pub.id)}
+                            aria-expanded={isExpanded}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#482735] bg-[#F6F1E9] border border-[#E3D9D0] hover:border-[#C4A36A] hover:text-[#2D1924] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                          >
+                            <span>{isExpanded ? 'Hide Abstract' : 'Abstract & DOI'}</span>
+                            {isExpanded ? (
+                              <ChevronUp className="w-3.5 h-3.5 text-[#C4A36A]" aria-hidden="true" />
+                            ) : (
+                              <ChevronDown className="w-3.5 h-3.5 text-[#C4A36A]" aria-hidden="true" />
+                            )}
+                          </button>
+                        </div>
                       </div>
 
-                      <h3 className="font-serif text-xl font-semibold text-[#482735] leading-snug">
-                        {pub.title}
-                      </h3>
-
-                      <p className="text-sm text-[#342C30]">{pub.authors}</p>
-                    </div>
-
-                    <div className="flex items-center gap-3 shrink-0">
-                      {typeof pub.citations === 'number' && (
-                        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono font-medium text-[#482735] bg-[#C4A36A]/15 border border-[#C4A36A]/35">
-                          <CountUpNumber value={pub.citations} duration={1.2} delay={0.05 * idx} />
-                          <span>citations</span>
-                        </div>
-                      )}
-
-                      <button
-                        type="button"
-                        onClick={() => toggleAbstract(pub.id)}
-                        aria-expanded={isExpanded}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#482735] bg-[#F6F1E9] border border-[#E3D9D0] hover:border-[#C4A36A] hover:text-[#2D1924] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                      >
-                        <span>{isExpanded ? 'Hide Abstract' : 'Abstract & DOI'}</span>
-                        {isExpanded ? (
-                          <ChevronUp className="w-3.5 h-3.5 text-[#C4A36A]" aria-hidden="true" />
-                        ) : (
-                          <ChevronDown className="w-3.5 h-3.5 text-[#C4A36A]" aria-hidden="true" />
+                      <AnimatePresence initial={false}>
+                        {isExpanded && (
+                          <motion.div
+                            initial={{ opacity: 0, y: -6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -6 }}
+                            transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
+                            className="mt-4 pt-4 border-t border-[#E3D9D0] bg-[#F6F1E9] p-5 space-y-3"
+                          >
+                            <p className="text-sm text-[#342C30] leading-relaxed">
+                              {pub.abstract}
+                            </p>
+                            <div className="flex flex-wrap items-center gap-4 text-xs">
+                              {pub.doi && (
+                                <span className="font-mono text-[#81747A]">
+                                  DOI: <span className="text-[#482735] font-semibold">{pub.doi}</span>
+                                </span>
+                              )}
+                              {pub.url && (
+                                <a
+                                  href={pub.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 font-semibold text-[#482735] hover:text-[#2D1924] hover:underline underline-offset-4"
+                                >
+                                  <span>View Publisher Record</span>
+                                  <ExternalLink className="w-3 h-3 text-[#C4A36A]" aria-hidden="true" />
+                                </a>
+                              )}
+                            </div>
+                          </motion.div>
                         )}
-                      </button>
-                    </div>
-                  </div>
-
-                  <AnimatePresence initial={false}>
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ opacity: 0, y: -6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -6 }}
-                        transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
-                        className="mt-4 pt-4 border-t border-[#E3D9D0] bg-[#F6F1E9] p-5 space-y-3"
-                      >
-                        <p className="text-sm text-[#342C30] leading-relaxed">
-                          {pub.abstract}
-                        </p>
-                        <div className="flex flex-wrap items-center gap-4 text-xs">
-                          {pub.doi && (
-                            <span className="font-mono text-[#81747A]">
-                              DOI: <span className="text-[#482735] font-semibold">{pub.doi}</span>
-                            </span>
-                          )}
-                          {pub.url && (
-                            <a
-                              href={pub.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 font-semibold text-[#482735] hover:text-[#2D1924] hover:underline underline-offset-4"
-                            >
-                              <span>View Publisher Record</span>
-                              <ExternalLink className="w-3 h-3 text-[#C4A36A]" aria-hidden="true" />
-                            </a>
-                          )}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.article>
+                      </AnimatePresence>
+                    </motion.article>
+                  </TiltCard3D>
+                </EditorialReveal>
               );
             })}
           </div>
@@ -351,20 +353,22 @@ export const TeachingSection: React.FC<SectionProps> = ({ data, indexNumber, hea
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {data.teaching.courses.map((course, idx) => (
             <EditorialReveal key={course.id} delay={idx * 0.06}>
-              <article className="h-full bg-[#F6F1E9] border border-[#E3D9D0] p-6 flex flex-col justify-between transition-all duration-300 hover:border-[#C4A36A] hover:-translate-y-0.5 shadow-sm">
-                <div>
-                  <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#81747A]">
-                    <span className="font-mono text-[#C4A36A] font-semibold">{course.code}</span>
-                    <span>{course.level}</span>
+              <TiltCard3D intensity={4}>
+                <article className="h-full bg-[#F6F1E9] border border-[#E3D9D0] p-6 flex flex-col justify-between transition-all duration-300 hover:border-[#C4A36A] shadow-sm">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#81747A]">
+                      <span className="font-mono text-[#C4A36A] font-semibold">{course.code}</span>
+                      <span>{course.level}</span>
+                    </div>
+                    <h3 className="mt-3 font-serif text-xl font-semibold text-[#482735]">
+                      {course.title}
+                    </h3>
+                    <p className="mt-3 text-sm text-[#342C30] leading-relaxed">
+                      {course.summary}
+                    </p>
                   </div>
-                  <h3 className="mt-3 font-serif text-xl font-semibold text-[#482735]">
-                    {course.title}
-                  </h3>
-                  <p className="mt-3 text-sm text-[#342C30] leading-relaxed">
-                    {course.summary}
-                  </p>
-                </div>
-              </article>
+                </article>
+              </TiltCard3D>
             </EditorialReveal>
           ))}
         </div>
@@ -414,4 +418,5 @@ export const TeachingSection: React.FC<SectionProps> = ({ data, indexNumber, hea
     </section>
   );
 };
+
 

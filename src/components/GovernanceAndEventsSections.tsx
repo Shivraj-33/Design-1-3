@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import type { PortfolioData } from '../types/portfolio';
 import { EDITORIAL_EASE, EditorialReveal } from './EditorialMotion';
 import { SectionHeader } from './SectionHeader';
+import { TiltCard3D } from './TiltCard3D';
 
 interface SectionProps {
   data: PortfolioData;
@@ -25,21 +26,23 @@ export const AchievementsSection: React.FC<SectionProps> = ({ data, indexNumber,
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {data.achievements.map((item, idx) => (
             <EditorialReveal key={item.id} delay={idx * 0.06}>
-              <article className="h-full border border-[#E3D9D0] bg-[#F6F1E9] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:border-[#C4A36A] hover:-translate-y-0.5 shadow-sm">
-                <div>
-                  <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#81747A]">
-                    <span className="uppercase tracking-wider text-[#482735] font-semibold">{item.category}</span>
-                    <span className="font-mono text-[#C4A36A] tabular-nums font-semibold">{item.year}</span>
+              <TiltCard3D intensity={4}>
+                <article className="h-full border border-[#E3D9D0] bg-[#F6F1E9] p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:border-[#C4A36A] shadow-sm">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#81747A]">
+                      <span className="uppercase tracking-wider text-[#482735] font-semibold">{item.category}</span>
+                      <span className="font-mono text-[#C4A36A] tabular-nums font-semibold">{item.year}</span>
+                    </div>
+                    <h3 className="mt-3 font-serif text-xl font-semibold text-[#482735] leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs font-semibold text-[#C4A36A]">{item.issuer}</p>
+                    <p className="mt-4 text-sm text-[#342C30] leading-relaxed">
+                      {item.description}
+                    </p>
                   </div>
-                  <h3 className="mt-3 font-serif text-xl font-semibold text-[#482735] leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs font-semibold text-[#C4A36A]">{item.issuer}</p>
-                  <p className="mt-4 text-sm text-[#342C30] leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              </article>
+                </article>
+              </TiltCard3D>
             </EditorialReveal>
           ))}
         </div>
@@ -141,20 +144,21 @@ export const LeadershipSection: React.FC<SectionProps> = ({ data, indexNumber, h
                 }`}
               >
                 {data.leadership.strategicInitiatives.map((init) => (
-                  <div
-                    key={init.id}
-                    className="bg-[#482735] border border-[#5A3243] p-6 transition-all duration-300 hover:border-[#C4A36A]/70"
-                  >
-                    <span className="font-mono text-xs text-[#C4A36A] tabular-nums font-semibold">
-                      {init.year}
-                    </span>
-                    <h4 className="mt-2 font-serif text-lg font-semibold text-[#FFFCF7]">
-                      {init.title}
-                    </h4>
-                    <p className="mt-2 text-sm text-[#F6F1E9]/90 leading-relaxed">
-                      {init.outcome}
-                    </p>
-                  </div>
+                  <TiltCard3D key={init.id} intensity={3}>
+                    <div
+                      className="bg-[#482735] border border-[#5A3243] p-6 transition-all duration-300 hover:border-[#C4A36A]"
+                    >
+                      <span className="font-mono text-xs text-[#C4A36A] tabular-nums font-semibold">
+                        {init.year}
+                      </span>
+                      <h4 className="mt-2 font-serif text-lg font-semibold text-[#FFFCF7]">
+                        {init.title}
+                      </h4>
+                      <p className="mt-2 text-sm text-[#F6F1E9]/90 leading-relaxed">
+                        {init.outcome}
+                      </p>
+                    </div>
+                  </TiltCard3D>
                 ))}
               </div>
             )}
@@ -209,4 +213,5 @@ export const ConferencesSection: React.FC<SectionProps> = ({ data, indexNumber, 
     </section>
   );
 };
+
 

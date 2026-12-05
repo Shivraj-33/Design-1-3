@@ -15,6 +15,7 @@ import type { GalleryItem, PortfolioData } from '../types/portfolio';
 import { validateContactForm, type ContactFormInput } from '../utils/portfolioLogic';
 import { EDITORIAL_EASE, EditorialReveal } from './EditorialMotion';
 import { SectionHeader } from './SectionHeader';
+import { TiltCard3D } from './TiltCard3D';
 
 interface SectionProps {
   data: PortfolioData;
@@ -51,49 +52,51 @@ export const GallerySection: React.FC<SectionProps> = ({ data, indexNumber, head
             const hasFailed = failedImages[item.id];
             return (
               <EditorialReveal key={item.id} delay={idx * 0.06}>
-                <figure className="h-full bg-[#FFFCF7] border border-[#E3D9D0] flex flex-col transition-all duration-300 hover:border-[#C4A36A] hover:-translate-y-0.5 shadow-sm">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedItem(item)}
-                    className="group relative aspect-[4/3] w-full overflow-hidden bg-[#F6F1E9] text-left cursor-pointer"
-                    aria-label={`View photograph: ${item.title}`}
-                  >
-                    {!hasFailed ? (
-                      <img
-                        src={item.imageUrl}
-                        alt={`${item.title} — ${item.location}`}
-                        referrerPolicy="no-referrer"
-                        onError={() =>
-                          setFailedImages((prev) => ({ ...prev, [item.id]: true }))
-                        }
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-[#342C30]">
-                        <ImageIcon className="w-8 h-8 text-[#C4A36A] mb-2" aria-hidden="true" />
-                        <span className="font-serif text-base">{item.title}</span>
-                      </div>
-                    )}
-                  </button>
+                <TiltCard3D intensity={4}>
+                  <figure className="h-full bg-[#FFFCF7] border border-[#E3D9D0] flex flex-col transition-all duration-300 hover:border-[#C4A36A] shadow-sm">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedItem(item)}
+                      className="group relative aspect-[4/3] w-full overflow-hidden bg-[#F6F1E9] text-left cursor-pointer"
+                      aria-label={`View photograph: ${item.title}`}
+                    >
+                      {!hasFailed ? (
+                        <img
+                          src={item.imageUrl}
+                          alt={`${item.title} — ${item.location}`}
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedImages((prev) => ({ ...prev, [item.id]: true }))
+                          }
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-[#342C30]">
+                          <ImageIcon className="w-8 h-8 text-[#C4A36A] mb-2" aria-hidden="true" />
+                          <span className="font-serif text-base">{item.title}</span>
+                        </div>
+                      )}
+                    </button>
 
-                  <figcaption className="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#81747A]">
-                        <span className="text-[#482735] uppercase tracking-wider font-semibold">{item.category}</span>
-                        <span className="font-mono text-[#C4A36A] tabular-nums font-semibold">{item.year}</span>
+                    <figcaption className="p-5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#81747A]">
+                          <span className="text-[#482735] uppercase tracking-wider font-semibold">{item.category}</span>
+                          <span className="font-mono text-[#C4A36A] tabular-nums font-semibold">{item.year}</span>
+                        </div>
+                        <h3 className="mt-2 font-serif text-lg font-semibold text-[#482735]">
+                          {item.title}
+                        </h3>
+                        <p className="mt-2 text-xs text-[#342C30] leading-relaxed">
+                          {item.caption}
+                        </p>
                       </div>
-                      <h3 className="mt-2 font-serif text-lg font-semibold text-[#482735]">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2 text-xs text-[#342C30] leading-relaxed">
-                        {item.caption}
+                      <p className="mt-3 pt-3 border-t border-[#E3D9D0] text-[11px] text-[#81747A] font-serif italic">
+                        {item.location}
                       </p>
-                    </div>
-                    <p className="mt-3 pt-3 border-t border-[#E3D9D0] text-[11px] text-[#81747A] font-serif italic">
-                      {item.location}
-                    </p>
-                  </figcaption>
-                </figure>
+                    </figcaption>
+                  </figure>
+                </TiltCard3D>
               </EditorialReveal>
             );
           })}
@@ -177,25 +180,27 @@ export const TestimonialsSection: React.FC<SectionProps> = ({ data, indexNumber,
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {data.testimonials.map((item, idx) => (
             <EditorialReveal key={item.id} delay={idx * 0.06}>
-              <article className="h-full bg-[#F6F1E9] border border-[#E3D9D0] p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:border-[#C4A36A] hover:-translate-y-0.5 shadow-sm">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <p className="text-xs uppercase tracking-[0.12em] font-semibold text-[#C4A36A]">
-                      {item.category}
-                    </p>
-                    <span className="font-serif text-3xl leading-none text-[#482735]/30 select-none">“</span>
+              <TiltCard3D intensity={4}>
+                <article className="h-full bg-[#F6F1E9] border border-[#E3D9D0] p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:border-[#C4A36A] shadow-sm">
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <p className="text-xs uppercase tracking-[0.12em] font-semibold text-[#C4A36A]">
+                        {item.category}
+                      </p>
+                      <span className="font-serif text-3xl leading-none text-[#482735]/30 select-none">“</span>
+                    </div>
+                    <blockquote className="mt-3 font-serif italic text-base sm:text-lg text-[#342C30] leading-relaxed">
+                      “{item.quote}”
+                    </blockquote>
                   </div>
-                  <blockquote className="mt-3 font-serif italic text-base sm:text-lg text-[#342C30] leading-relaxed">
-                    “{item.quote}”
-                  </blockquote>
-                </div>
 
-                <div className="mt-6 pt-4 border-t border-[#E3D9D0]">
-                  <p className="text-sm font-semibold text-[#482735]">{item.author}</p>
-                  <p className="text-xs text-[#81747A] mt-0.5">{item.role}</p>
-                  <p className="text-xs text-[#C4A36A] font-medium mt-0.5">{item.affiliation}</p>
-                </div>
-              </article>
+                  <div className="mt-6 pt-4 border-t border-[#E3D9D0]">
+                    <p className="text-sm font-semibold text-[#482735]">{item.author}</p>
+                    <p className="text-xs text-[#81747A] mt-0.5">{item.role}</p>
+                    <p className="text-xs text-[#C4A36A] font-medium mt-0.5">{item.affiliation}</p>
+                  </div>
+                </article>
+              </TiltCard3D>
             </EditorialReveal>
           ))}
         </div>
